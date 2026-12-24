@@ -1133,7 +1133,7 @@ var ES_NAMES = {
   4357:"Pólvora férrea", 4364:"Pólvora burda", 4377:"Pólvora pesada",
   10505:"Pólvora", 15992:"Pólvora densa",
   4359:"Un puñado de tornillos de cobre", 4363:"Modulador de cobre",
-  4361:"Tubo de cobre", 4371:"Tubo de bronce",
+  4361:"Tubo de cobre", 4371:"Tubo de bronce", 2880:"Flujo débil",
   2589:"Paño de lino", 2592:"Paño de lana", 4306:"Paño de seda",
   4338:"Tela de paño mágico", 14047:"Paño rúnico",
   2996:"Madeja de paño de lino", 4305:"Madeja de paño de seda",
@@ -1960,10 +1960,10 @@ function renderSmelt(){
   });
   var shown=state.smeltOpen?rows:rows.slice(0,5);
   $("smelt-body").innerHTML=shown.map(function(x){
-    var mats=x.r.in.map(function(p){return p[1]+"× "+displayName(p[0]);}).join(" + ");
+    var mats=x.r.in.map(function(p){return p[1]+"× "+esc(displayName(p[0]));}).join(" + ");
     var cls=x.profit==null?"":(x.profit>=0?"pos":"neg");
     return '<tr'+(x.involves?' class="hl"':'')+'><td>'+itemIcon(x.r.out,"mini")+'<strong>'+esc(x.r.label)+'</strong><br><small style="color:var(--muted)">'+
-      esc(mats)+' → '+x.r.n+'× '+esc(displayName(x.r.out))+'</small></td>'+
+      mats+' → '+x.r.n+'× '+esc(displayName(x.r.out))+'</small></td>'+
       '<td>'+(x.cost==null?(x.sinPrecio?"sin precio":"sin listar"):money(x.cost))+'</td>'+
       '<td>'+(x.net==null?"—":money(x.net))+'</td>'+
       '<td class="'+cls+'">'+(x.profit==null?"—":money(x.profit)+' <small>('+(x.pct>=0?"+":"")+x.pct.toFixed(0)+' %)</small>')+'</td></tr>';
