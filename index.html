@@ -170,6 +170,25 @@
   .coin.g{background-image:url(https://wowforever.news/icons/inv_misc_coin_17.png),radial-gradient(circle at 35% 30%,#ffe9a3,#d9a83c 55%,#8a6414)}
   .coin.s{background-image:url(https://wowforever.news/icons/inv_misc_coin_18.png),radial-gradient(circle at 35% 30%,#ffffff,#c9ced4 55%,#7d848d)}
   .coin.c{background-image:url(https://wowforever.news/icons/inv_misc_coin_19.png),radial-gradient(circle at 35% 30%,#f2c49b,#c47b4a 55%,#7c4520)}
+  /* Cada cifra con sus monedas, siempre en una sola línea: money() la
+     envuelve en .money y nunca se parte entre denominaciones ni entre
+     un número y su moneda, esté donde esté (veredicto, cifras, tablas,
+     texto). En columnas estrechas de móvil, la cifra con oro —la más
+     larga— se encoge un poco para caber entera sin recortarse. */
+  .money{white-space:nowrap}
+  @media (max-width:560px){
+    .stat .v .money.has-gold{font-size:.74em}
+    .stat .v .money.has-gold .coin,td .money .coin,
+    .chip .cprice .money.has-gold .coin{width:.78em;height:.78em;
+      min-width:9px;min-height:9px;margin:0 0 0 3px}
+    /* La tabla de fundición lleva tres cifras por fila: en móvil se
+       aprieta un poco para que ninguna se salga de la tarjeta. */
+    table th{letter-spacing:.05em}
+    table th,table td{padding-inline:3px}
+    table td:not(:first-child){font-size:12.5px}
+    td .money.has-gold{font-size:.88em}
+    .chip .cprice .money.has-gold{font-size:9.5px}
+  }
   .q-common{color:var(--ink)}.q-uncommon{color:#7fc98f}.q-rare{color:#7ab5f0}
   .q-epic{color:#c99af0}.q-legendary{color:#eda15c}.q-poor{color:var(--muted)}
 
@@ -218,7 +237,9 @@
   .verdict p{margin:7px 0 0;font-size:15px;color:var(--ink2)}
   .verdict .v-prices{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:12px;
     border-top:1px dashed var(--line);padding-top:11px}
-  .verdict .v-prices div span{display:block;font-family:var(--sans);font-size:10.5px;font-weight:700;
+  /* Solo la etiqueta (hija directa): si alcanzara a las monedas .coin
+     de dentro de la cifra, cada una caería en su propia línea. */
+  .verdict .v-prices div>span{display:block;font-family:var(--sans);font-size:10.5px;font-weight:700;
     letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .verdict .v-prices div b{font-family:var(--mono);font-size:19px;font-weight:600}
 
@@ -713,7 +734,7 @@
   .verdict.mid .v-title{color:var(--gold)}
   .verdict p{color:var(--ink2)}
   .verdict .v-prices{border-top:1px solid rgba(200,162,74,.35)}
-  .verdict .v-prices div span{color:var(--gold)}
+  .verdict .v-prices div>span{color:var(--gold)}
   .verdict .v-prices div b{color:#fff;text-shadow:1px 1px 0 #000}
   details.why summary{color:var(--gold);min-height:44px;text-shadow:1px 1px 0 #000}
   .stats{gap:0;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);
@@ -1188,7 +1209,8 @@ function money(copper){
   if(g)parts.push(g.toLocaleString("es-ES")+'<span class="coin g" role="img" aria-label="oro"></span>');
   if(s||g)parts.push(s+'<span class="coin s" role="img" aria-label="plata"></span>');
   parts.push(b+'<span class="coin c" role="img" aria-label="cobre"></span>');
-  return (neg?"−":"")+parts.join(" ");
+  /* .money lleva el nowrap: la cifra entera viaja junta a cualquier sitio. */
+  return '<span class="money'+(g?" has-gold":"")+'">'+(neg?"−":"")+parts.join(" ")+"</span>";
 }
 /* Solo para el resumen copiado a Discord/WhatsApp: ahí no caben iconos.
    En pantalla, toda cifra va con money() y su moneda. */
