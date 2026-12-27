@@ -908,6 +908,7 @@
           <div class="detail-actions">
             <button type="button" class="btn secondary" id="copy-btn"></button>
             <button type="button" class="btn secondary" id="watch-btn" aria-pressed="false"></button>
+            <a class="btn secondary" id="feedback-btn" href="#">Precio no cuadra</a>
           </div>
         </div>
       </div>
@@ -2115,7 +2116,8 @@ function renderDetail(){
   var watching=state.watch.indexOf(id)>-1,wb=$("watch-btn");
   wb.setAttribute("aria-pressed",watching?"true":"false");
   wb.innerHTML=(watching?icon("check"):fnIcon("eye"))+(watching?"Siguiendo":"Seguir");
-  $("copy-btn").innerHTML=fnIcon("copy")+"Copiar";
+  $("copy-btn").innerHTML=fnIcon("copy")+"Compartir";
+  $("feedback-btn").href="mailto:elmartillodeforever@gmail.com?subject="+encodeURIComponent("Precio no cuadra · ID "+id)+"&body="+encodeURIComponent("Material: "+displayName(id)+" (ID "+id+")\nMercado: "+marketLabel()+"\nHora: "+new Date().toLocaleString("es-ES")+"\nPrecio que veo en el juego: ");
   if(!row){
     var np=noPriceFor(id),rotSinPrecio=rotationFor(id);
     $("d-verdict").innerHTML="";$("d-stats").innerHTML="";
@@ -2334,9 +2336,10 @@ $("copy-btn").addEventListener("click",function(){
       " uds. salieron del listado en "+
       (rotCopiado.complete?"24 h":rotationHoursText(rotCopiado.hours)+" medidas")+
       " (incluye caducados y cancelados, no son ventas confirmadas).");
-  lines.push("Datos: wow.gg");
+  lines.push("https://ortiztoopro.github.io/martillo-forever/#/objeto/"+id);
+  lines.push("Datos: wow.gg · El martillo de Forever");
   var text=lines.join("\n");
-  function done(){btn.innerHTML=icon("check")+"Copiado";setTimeout(function(){btn.innerHTML=fnIcon("copy")+"Copiar";},2000);}
+  function done(){btn.innerHTML=icon("check")+"Copiado";setTimeout(function(){btn.innerHTML=fnIcon("copy")+"Compartir";},2000);}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){fallback();});
   }else fallback();
